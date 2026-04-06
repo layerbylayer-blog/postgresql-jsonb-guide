@@ -1,6 +1,6 @@
 from typing import List, Optional
 from uuid import UUID
-from sqlalchemy import select, cast
+from sqlalchemy import select, cast, Float
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -50,7 +50,6 @@ class QuestRepository(BaseRepository):
         max_y: float
     ) -> List[Quest]:
         """Exploration quests in area geografica."""
-        from sqlalchemy import Float
         result = await self.session.execute(
             select(Quest).where(
                 Quest.quest_data['coordinates']['x'].astext.cast(Float).between(min_x, max_x),
